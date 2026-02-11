@@ -1,0 +1,79 @@
+{
+  "welcomeFile": "/index.html",
+  "authenticationMethod": "route",
+  "routes": [
+    {
+      "source": "^/warehouse-stock/(.*)$",
+      "target": "/$1",
+      "destination": "warehouse-stock-frontend",
+      "authenticationType": "xsuaa",
+      "csrfProtection": true
+    },
+    {
+      "source": "^/odata/v4/(.*)$",
+      "target": "/odata/v4/$1",
+      "destination": "warehouse-stock-backend",
+      "authenticationType": "xsuaa",
+      "csrfProtection": true
+    },
+    {
+      "source": "^/api/(.*)$",
+      "target": "/api/$1",
+      "destination": "warehouse-stock-backend",
+      "authenticationType": "xsuaa",
+      "csrfProtection": true
+    },
+    {
+      "source": "^/health$",
+      "target": "/health",
+      "destination": "warehouse-stock-backend",
+      "authenticationType": "none",
+      "csrfProtection": false
+    },
+    {
+      "source": "^/(.*)\\.(js|css|json|xml|html|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot)$",
+      "target": "/$1",
+      "destination": "warehouse-stock-frontend",
+      "authenticationType": "none",
+      "csrfProtection": false
+    },
+    {
+      "source": "^/(.*)",
+      "target": "/warehouse-stock/$1",
+      "destination": "warehouse-stock-frontend",
+      "authenticationType": "xsuaa",
+      "csrfProtection": true
+    }
+  ],
+  "logout": {
+    "logoutEndpoint": "/do/logout"
+  },
+  "sessionTimeout": 30,
+  "enableCORS": true,
+  "cors": {
+    "allowedOrigins": [
+      "http://localhost:4004",
+      "https://*.cfapps.sap.hana.ondemand.com"
+    ],
+    "allowedMethods": [
+      "GET",
+      "POST",
+      "PUT",
+      "DELETE",
+      "OPTIONS"
+    ],
+    "allowedHeaders": [
+      "Content-Type",
+      "Authorization",
+      "X-Requested-With",
+      "Accept",
+      "Origin"
+    ],
+    "exposeHeaders": [
+      "Content-Type",
+      "Authorization"
+    ],
+    "allowCredentials": true,
+    "maxAge": 3600
+  }
+}

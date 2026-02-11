@@ -1,0 +1,61 @@
+{
+  "build": {
+    "target": ".",
+    "tasks": [
+      {
+        "for": "hana",
+        "src": "db",
+        "options": {
+          "model": [
+            "db",
+            "srv"
+          ]
+        }
+      },
+      {
+        "for": "nodejs",
+        "src": "srv",
+        "options": {
+          "model": [
+            "db",
+            "srv"
+          ]
+        }
+      }
+    ]
+  },
+  "requires": {
+    "db": {
+      "kind": "hana",
+      "model": [
+        "db",
+        "srv"
+      ]
+    },
+    "auth": {
+      "kind": "xsuaa"
+    },
+    "WarehouseService": {
+      "kind": "odata-v4",
+      "model": "srv/external/WarehouseService",
+      "credentials": {
+        "destination": [
+          {
+            "name": "warehouse-service",
+            "forwardAuthToken": true
+          }
+        ]
+      }
+    }
+  },
+  "odata": {
+    "version": "v4"
+  },
+  "profile": "hybrid",
+  "development": {
+    "bind": [
+      "db",
+      "auth"
+    ]
+  }
+}

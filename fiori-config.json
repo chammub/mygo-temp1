@@ -1,0 +1,170 @@
+{
+  "sap.app": {
+    "id": "warehouse.stock.lookup.app",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "1.0.0"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "tags": {
+      "keywords": ["Warehouse", "Stock", "Inventory", "Management"]
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/warehouse-service",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/metadata.xml",
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.120.0",
+      "libs": {
+        "sap.fe.core": {},
+        "sap.fe.templates": {},
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.ushell": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "warehouse.stock.lookup.app.i18n.i18n"
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "warehouse.stock.lookup.app.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "synchronizationMode": "None",
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      }
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "async": true,
+        "viewPath": "warehouse.stock.lookup.app.view",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "clearControlAggregation": false
+      },
+      "routes": [
+        {
+          "pattern": "",
+          "name": "StockProductsList",
+          "target": [
+            "StockProductsList"
+          ]
+        },
+        {
+          "pattern": "StockProducts({key})",
+          "name": "StockProductsObjectPage",
+          "target": [
+            "StockProductsObjectPage"
+          ]
+        },
+        {
+          "pattern": "Warehouses",
+          "name": "WarehousesList",
+          "target": [
+            "WarehousesList"
+          ]
+        },
+        {
+          "pattern": "Warehouses({key})",
+          "name": "WarehousesObjectPage",
+          "target": [
+            "WarehousesObjectPage"
+          ]
+        },
+        {
+          "pattern": "Products",
+          "name": "ProductsList",
+          "target": [
+            "ProductsList"
+          ]
+        },
+        {
+          "pattern": "Products({key})",
+          "name": "ProductsObjectPage",
+          "target": [
+            "ProductsObjectPage"
+          ]
+        }
+      ],
+      "targets": {
+        "StockProductsList": {
+          "viewName": "StockProductsList",
+          "viewId": "StockProductsList",
+          "viewLevel": 1
+        },
+        "StockProductsObjectPage": {
+          "viewName": "StockProductsObjectPage",
+          "viewId": "StockProductsObjectPage",
+          "viewLevel": 2
+        },
+        "WarehousesList": {
+          "viewName": "WarehousesList",
+          "viewId": "WarehousesList",
+          "viewLevel": 1
+        },
+        "WarehousesObjectPage": {
+          "viewName": "WarehousesObjectPage",
+          "viewId": "WarehousesObjectPage",
+          "viewLevel": 2
+        },
+        "ProductsList": {
+          "viewName": "ProductsList",
+          "viewId": "ProductsList",
+          "viewLevel": 1
+        },
+        "ProductsObjectPage": {
+          "viewName": "ProductsObjectPage",
+          "viewId": "ProductsObjectPage",
+          "viewLevel": 2
+        }
+      }
+    }
+  }
+}

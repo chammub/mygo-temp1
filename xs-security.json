@@ -1,0 +1,73 @@
+{
+  "xsappname": "warehouse-stock-lookup-app",
+  "tenant-mode": "dedicated",
+  "description": "Warehouse Stock Lookup Application",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.Viewer",
+      "description": "View warehouse stock data",
+      "grant-as-authority-to-apps": [
+        "$XSAPPNAME(approuter)"
+      ]
+    },
+    {
+      "name": "$XSAPPNAME.Editor",
+      "description": "Edit warehouse stock data",
+      "grant-as-authority-to-apps": [
+        "$XSAPPNAME(approuter)"
+      ]
+    },
+    {
+      "name": "$XSAPPNAME.Administrator",
+      "description": "Administrative access",
+      "grant-as-authority-to-apps": [
+        "$XSAPPNAME(approuter)"
+      ]
+    }
+  ],
+  "role-templates": [
+    {
+      "name": "Viewer",
+      "description": "View warehouse stock data",
+      "scope-references": [
+        "$XSAPPNAME.Viewer"
+      ]
+    },
+    {
+      "name": "Editor",
+      "description": "Edit warehouse stock data",
+      "scope-references": [
+        "$XSAPPNAME.Viewer",
+        "$XSAPPNAME.Editor"
+      ]
+    },
+    {
+      "name": "Administrator",
+      "description": "Administrative access",
+      "scope-references": [
+        "$XSAPPNAME.Viewer",
+        "$XSAPPNAME.Editor",
+        "$XSAPPNAME.Administrator"
+      ]
+    }
+  ],
+  "oauth2-configuration": {
+    "redirect-uris": [
+      "https://*.cfapps.sap.hana.ondemand.com/**",
+      "http://localhost:4004/**"
+    ],
+    "allowed-grant-types": [
+      "authorization_code",
+      "refresh_token",
+      "client_credentials"
+    ]
+  },
+  "attributes": [
+    {
+      "name": "warehouse",
+      "description": "Warehouse access level",
+      "valueType": "string",
+      "valueRequired": false
+    }
+  ]
+}

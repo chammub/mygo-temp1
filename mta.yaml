@@ -1,0 +1,210 @@
+_schema-version: '3.1'
+ID: warehouse-stock-lookup-application-1
+version: 1.0.0
+description: Warehouse Stock Lookup Application - CAP-based warehouse management system
+
+parameters:
+  deploy_timeout: 3600
+  enable_rollback: true
+
+modules:
+  # HANA Database Module
+  - name: warehouse-stock-db
+    type: hdb
+    path: db
+    parameters:
+      buildpack: nodejs_buildpack
+    requires:
+      - name: warehouse-stock-hdi
+        properties:
+          TARGET_CONTAINER: '~{hdi-container-name}'
+      - name: warehouse-stock-uaa
+    provides:
+      - name: warehouse-stock-db-api
+        properties:
+          url: '~{default-url}'
+
+  # CAP Service Module
+  - name: warehouse-stock-srv
+    type: nodejs
+    path: srv
+    parameters:
+      buildpack: nodejs_buildpack
+      memory: 1024M
+      disk-quota: 1024M
+      env:
+        NODE_ENV: production
+        CDS_REQUIRES_DB_KIND: hana
+        CDS_REQUIRES_DB_CREDENTIALS_DATABASE: '~{warehouse-stock-hdi/database}'
+        CDS_REQUIRES_DB_CREDENTIALS_SCHEMA: '~{warehouse-stock-hdi/schema}'
+        CDS_REQUIRES_DB_CREDENTIALS_USER: '~{warehouse-stock-hdi/user}'
+        CDS_REQUIRES_DB_CREDENTIALS_PASSWORD: '~{warehouse-stock-hdi/password}'
+        CDS_REQUIRES_DB_CREDENTIALS_DRIVER: com.sap.db.jdbc.Driver
+        CDS_REQUIRES_DB_CREDENTIALS_HOST: '~{warehouse-stock-hdi/host}'
+        CDS_REQUIRES_DB_CREDENTIALS_PORT: '~{warehouse-stock-hdi/port}'
+        CDS_REQUIRES_DB_CREDENTIALS_URL: '~{warehouse-stock-hdi/url}'
+        CDS_REQUIRES_DB_CREDENTIALS_CERTIFICATE: '~{warehouse-stock-hdi/certificate}'
+        CDS_REQUIRES_AUTH_KIND: xsuaa
+        CDS_REQUIRES_AUTH_CREDENTIALS_URL: '~{warehouse-stock-uaa/url}'
+        CDS_REQUIRES_AUTH_CREDENTIALS_CLIENTID: '~{warehouse-stock-uaa/clientid}'
+        CDS_REQUIRES_AUTH_CREDENTIALS_CLIENTSECRET: '~{warehouse-stock-uaa/clientsecret}'
+        CDS_REQUIRES_AUTH_CREDENTIALS_CERTIFICATE: '~{warehouse-stock-uaa/certificate}'
+        CDS_REQUIRES_AUTH_CREDENTIALS_KEY: '~{warehouse-stock-uaa/key}'
+        CDS_REQUIRES_WarehouseService_KIND: odata-v4
+        CDS_REQUIRES_WarehouseService_URL: '~{warehouse-service/url}'
+    requires:
+      - name: warehouse-stock-hdi
+      - name: warehouse-stock-uaa
+      - name: warehouse-stock-dest
+      - name: warehouse-stock-connectivity
+      - name: warehouse-service
+    provides:
+      - name: warehouse-stock-api
+        properties:
+          srv-url: '${default-url}'
+
+  # Fiori App Module
+  - name: warehouse-stock-app
+    type: html5
+    path: app
+    parameters:
+      buildpack: nodejs_buildpack
+      memory: 256M
+      disk-quota: 256M
+      env:
+        SAP_JWT_TRUST_ACL: '[{"clientid":"*","identityzone":"*"}]'
+    requires:
+      - name: warehouse-stock-uaa
+      - name: warehouse-stock-dest
+      - name: warehouse-stock-api
+        group: destinations
+        properties:
+          name: warehouse-stock-backend
+          url: '~{srv-url}'
+          forwardAuthToken: true
+    provides:
+      - name: warehouse-stock-app-router
+        properties:
+          app-url: '${default-url}'
+
+  # App Router Module
+  - name: warehouse-stock-router
+    type: approuter.nodejs
+    path: router
+    parameters:
+      buildpack: nodejs_buildpack
+      memory: 256M
+      disk-quota: 256M
+      env:
+        destinations: >
+          [
+            {
+              "name":"warehouse-stock-backend",
+              "url":"~{warehouse-stock-api/srv-url}",
+              "forwardAuthToken":true
+            },
+            {
+              "name":"warehouse-stock-frontend",
+              "url":"~{warehouse-stock-app/app-url}"
+            }
+          ]
+    requires:
+      - name: warehouse-stock-uaa
+      - name: warehouse-stock-api
+      - name: warehouse-stock-app
+
+resources:
+  # HDI Container
+  - name: warehouse-stock-hdi
+    type: com.sap.xs.hdi-container
+    parameters:
+      service: hana
+      service-plan: hdi-shared
+      config:
+        schema: WAREHOUSE_STOCK
+    properties:
+      hdi-container-name: '${service-name}'
+
+  # XSUAA Authentication
+  - name: warehouse-stock-uaa
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security.json
+      config:
+        xsappname: warehouse-stock-lookup-app
+        tenant-mode: dedicated
+        description: Warehouse Stock Lookup Application
+        oauth2-configuration:
+          redirect-uris:
+            - https://*.cfapps.sap.hana.ondemand.com/**
+            - http://localhost:4004/**
+        scopes:
+          - name: '$XSAPPNAME.Viewer'
+            description: 'View warehouse stock data'
+            grant-as-authority-to-apps:
+              - '$XSAPPNAME(approuter)'
+          - name: '$XSAPPNAME.Editor'
+            description: 'Edit warehouse stock data'
+            grant-as-authority-to-apps:
+              - '$XSAPPNAME(approuter)'
+          - name: '$XSAPPNAME.Administrator'
+            description: 'Administrative access'
+            grant-as-authority-to-apps:
+              - '$XSAPPNAME(approuter)'
+        role-templates:
+          - name: Viewer
+            description: View warehouse stock data
+            scope-references:
+              - '$XSAPPNAME.Viewer'
+          - name: Editor
+            description: Edit warehouse stock data
+            scope-references:
+              - '$XSAPPNAME.Viewer'
+              - '$XSAPPNAME.Editor'
+          - name: Administrator
+            description: Administrative access
+            scope-references:
+              - '$XSAPPNAME.Viewer'
+              - '$XSAPPNAME.Editor'
+              - '$XSAPPNAME.Administrator'
+
+  # Destination Service
+  - name: warehouse-stock-dest
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: destination
+      service-plan: lite
+
+  # Connectivity Service
+  - name: warehouse-stock-connectivity
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: connectivity
+      service-plan: lite
+
+  # External Warehouse Service
+  - name: warehouse-service
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: s4-hana-cloud
+      service-plan: api-access
+      config:
+        API_URL: https://sandbox.api.sap.com/s4hanacloud
+        API_Type: OData V4
+        Scope: API_BUSINESS_PARTNER
+        Technical_Name: API_WAREHOUSE_STOCK
+
+# Build Results
+build-parameters:
+  before-all:
+    - builder: custom
+      commands:
+        - npm install
+        - npm run build
+  after-all:
+    - builder: custom
+      commands:
+        - mkdir -p mta_archives
+        - cp warehouse-stock-lookup-application-1_1.0.0.mtar mta_archives/

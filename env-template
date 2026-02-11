@@ -1,0 +1,26 @@
+# Development environment configuration
+NODE_ENV=development
+
+# Database configuration for local development
+CDS_REQUIRES_DB_KIND=sqlite
+CDS_REQUIRES_DB_CREDENTIALS_URL=:memory:
+
+# Authentication configuration (disabled for local development)
+CDS_REQUIRES_AUTH_KIND=fake
+
+# External service configuration
+CDS_REQUIRES_WarehouseService_KIND=odata-v4
+CDS_REQUIRES_WarehouseService_URL=https://sandbox.api.sap.com/s4hanacloud
+CDS_REQUIRES_WarehouseService_CREDENTIALS_destination_name=warehouse-service
+
+# Logging configuration
+CDS_LOG_LEVEL=info
+
+# Server configuration
+CDS_SERVER_PORT=4004
+
+# CORS configuration
+CDS_SERVER_CORS_ORIGIN=*
+
+# Hybrid profile for local testing
+CDS_PROFILE=hybrid

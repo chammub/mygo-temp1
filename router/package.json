@@ -1,0 +1,11 @@
+{
+  "name": "warehouse-stock-router",
+  "version": "1.0.0",
+  "description": "App Router for Warehouse Stock Lookup Application",
+  "dependencies": {
+    "@sap/approuter": "^14.0.0"
+  },
+  "scripts": {
+    "start": "node node_modules/@sap/approuter/approuter.js"
+  }
+}

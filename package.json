@@ -1,0 +1,98 @@
+{
+  "name": "warehouse-stock-lookup-application-1",
+  "version": "1.0.0",
+  "description": "Warehouse Stock Lookup Application - CAP-based warehouse management system",
+  "keywords": [
+    "cap",
+    "sap",
+    "warehouse",
+    "stock",
+    "management"
+  ],
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/samples/warehouse-stock-lookup-application-1"
+  },
+  "dependencies": {
+    "@sap/cds": "^7.9.0",
+    "@sap/cds-hana": "^2.0.0",
+    "@sap/xssec": "^3.6.0",
+    "@sap-cloud-sdk/http-client": "^3.15.0",
+    "@sap-cloud-sdk/connectivity": "^3.15.0",
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "@sap/cds-dk": "^7.9.0",
+    "@sap/ux-specification": "^1.120.0",
+    "sqlite3": "^5.1.6"
+  },
+  "scripts": {
+    "start": "cds run",
+    "watch": "cds watch",
+    "build": "cds build/all --clean",
+    "deploy": "cf deploy mta_archives/warehouse-stock-lookup-application-1_1.0.0.mtar",
+    "build:mta": "mbt build -t mta_archives",
+    "test": "jest",
+    "lint": "eslint .",
+    "cds:compile": "cds compile srv -2 srv",
+    "cds:deploy": "cds deploy --to hana:WarehouseStockDB"
+  },
+  "cds": {
+    "requires": {
+      "db": {
+        "kind": "hana",
+        "model": [
+          "db",
+          "srv"
+        ]
+      },
+      "auth": {
+        "kind": "xsuaa"
+      },
+      "WarehouseService": {
+        "kind": "odata-v4",
+        "model": "srv/external/WarehouseService",
+        "credentials": {
+          "destination": [
+            {
+              "name": "warehouse-service",
+              "forwardAuthToken": true
+            }
+          ]
+        }
+      }
+    },
+    "build": {
+      "target": ".",
+      "tasks": [
+        {
+          "for": "hana",
+          "src": "db",
+          "options": {
+            "model": [
+              "db",
+              "srv"
+            ]
+          }
+        },
+        {
+          "for": "nodejs",
+          "src": "srv",
+          "options": {
+            "model": [
+              "db",
+              "srv"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "sapux": [
+    "app/warehouse_stock"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

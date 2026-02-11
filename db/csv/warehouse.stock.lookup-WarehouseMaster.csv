@@ -1,0 +1,4 @@
+warehouseID,warehouseName,warehouseLocation,warehouseType,isActive,capacity,currentUtilization,manager,contactEmail,contactPhone,timeZone,operatingHours,descriptionInferred_CreatedAt,Inferred_CreatedBy
+WH001,Central Warehouse,Berlin Germany,Main Distribution,true,100000.00,75000.00,John Smith,john.smith@company.com,+49-30-12345678,Europe/Berlin,Mon-Fri 06:00-22:00,Main distribution center for European operations,2024-01-01T00:00:00Z,system
+WH002,North Regional Warehouse,Hamburg Germany,Regional,true,50000.00,35000.00,Maria Garcia,maria.garcia@company.com,+49-40-87654321,Europe/Berlin,Mon-Fri 07:00-19:00,Regional warehouse serving northern Germany,2024-01-01T00:00:00Z,system
+WH003,South Regional Warehouse,Munich Germany,Regional,true,45000.00,32000.00,Thomas Weber,thomas.weber@company.com,+49-89-11223344,Europe/Berlin,Mon-Fri 07:00-19:00,Regional warehouse serving southern Germany,2024-01-01T00:00:00Z,system
