@@ -1,0 +1,45 @@
+<mvc:View xmlns:html="http://www.w3.org/1999/xhtml" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m">
+    <App id="app">
+        <pages>
+            <Page title="Warehouse Details" showNavButton="true">
+                <content>
+                    <ObjectHeader title="{warehouseName}" intro="{warehouseID}" icon="sap-icon://warehouse" />
+                    <VBox class="sapUiMediumMargin">
+                        <HBox>
+                            <Text text="Location:" class="sapUiTinyMarginEnd" />
+                            <Text text="{warehouseLocation}" />
+                        </HBox>
+                        <HBox>
+                            <Text text="Type:" class="sapUiTinyMarginEnd" />
+                            <Text text="{warehouseType}" />
+                        </HBox>
+                        <HBox>
+                            <Text text="Active:" class="sapUiTinyMarginEnd" />
+                            <Text text="{isActive}" />
+                        </HBox>
+                        <HBox>
+                            <Text text="Capacity:" class="sapUiTinyMarginEnd" />
+                            <Text text="{capacity}" />
+                        </HBox>
+                        <HBox>
+                            <Text text="Current Utilization:" class="sapUiTinyMarginEnd" />
+                            <Text text="{currentUtilization}" />
+                        </HBox>
+                        <HBox>
+                            <Text text="Manager:" class="sapUiTinyMarginEnd" />
+                            <Text text="{manager}" />
+                        </HBox>
+                        <HBox>
+                            <Text text="Contact Email:" class="sapUiTinyMarginEnd" />
+                            <Text text="{contactEmail}" />
+                        </HBox>
+                        <HBox>
+                            <Text text="Contact Phone:" class="sapUiTinyMarginEnd" />
+                            <Text text="{contactPhone}" />
+                        </HBox>
+                    </VBox>
+                </content>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

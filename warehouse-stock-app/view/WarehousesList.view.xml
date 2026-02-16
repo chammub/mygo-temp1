@@ -1,0 +1,13 @@
+<mvc:View xmlns:html="http://www.w3.org/1999/xhtml" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m">
+    <App id="app">
+        <pages>
+            <Page title="Warehouses">
+                <content>
+                    <List id="warehousesList" headerText="Warehouse List" items="{/WarehouseMaster}">
+                        <StandardListItem title="{warehouseName}" description="{warehouseLocation}" icon="sap-icon://warehouse" />
+                    </List>
+                </content>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

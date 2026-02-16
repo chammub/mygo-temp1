@@ -1,0 +1,45 @@
+<mvc:View xmlns:html="http://www.w3.org/1999/xhtml" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m">
+    <App id="app">
+        <pages>
+            <Page title="Stock Product Details" showNavButton="true">
+                <content>
+                    <ObjectHeader title="{productID}" intro="{warehouseID}" icon="sap-icon://inventory" />
+                    <VBox class="sapUiMediumMargin">
+                        <HBox>
+                            <Text text="Storage Bin:" class="sapUiTinyMarginEnd" />
+                            <Text text="{storageBin}" />
+                        </HBox>
+                        <HBox>
+                            <Text text="Batch:" class="sapUiTinyMarginEnd" />
+                            <Text text="{batch}" />
+                        </HBox>
+                        <HBox>
+                            <Text text="Available Quantity:" class="sapUiTinyMarginEnd" />
+                            <Text text="{quantityUnrestricted}" />
+                        </HBox>
+                        <HBox>
+                            <Text text="Quality Inspection:" class="sapUiTinyMarginEnd" />
+                            <Text text="{quantityQualityInspection}" />
+                        </HBox>
+                        <HBox>
+                            <Text text="Blocked:" class="sapUiTinyMarginEnd" />
+                            <Text text="{quantityBlocked}" />
+                        </HBox>
+                        <HBox>
+                            <Text text="Reserved:" class="sapUiTinyMarginEnd" />
+                            <Text text="{quantityReserved}" />
+                        </HBox>
+                        <HBox>
+                            <Text text="In Transfer:" class="sapUiTinyMarginEnd" />
+                            <Text text="{quantityInTransfer}" />
+                        </HBox>
+                        <HBox>
+                            <Text text="Last Movement:" class="sapUiTinyMarginEnd" />
+                            <Text text="{path: 'lastMovementDate', type: 'sap.ui.model.odata.type.DateTimeOffset'}" />
+                        </HBox>
+                    </VBox>
+                </content>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

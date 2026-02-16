@@ -1,0 +1,57 @@
+<mvc:View xmlns:html="http://www.w3.org/1999/xhtml" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m">
+    <App id="app">
+        <pages>
+            <Page title="Product Details" showNavButton="true">
+                <content>
+                    <ObjectHeader title="{productName}" intro="{productID}" icon="sap-icon://product" />
+                    <VBox class="sapUiMediumMargin">
+                        <HBox>
+                            <Text text="Description:" class="sapUiTinyMarginEnd" />
+                            <Text text="{productDescription}" />
+                        </HBox>
+                        <HBox>
+                            <Text text="Category:" class="sapUiTinyMarginEnd" />
+                            <Text text="{productCategory}" />
+                        </HBox>
+                        <HBox>
+                            <Text text="Type:" class="sapUiTinyMarginEnd" />
+                            <Text text="{productType}" />
+                        </HBox>
+                        <HBox>
+                            <Text text="Unit of Measure:" class="sapUiTinyMarginEnd" />
+                            <Text text="{unitOfMeasure}" />
+                        </HBox>
+                        <HBox>
+                            <Text text="Price:" class="sapUiTinyMarginEnd" />
+                            <Text text="{price} {currency}" />
+                        </HBox>
+                        <HBox>
+                            <Text text="Min Stock Level:" class="sapUiTinyMarginEnd" />
+                            <Text text="{minStockLevel}" />
+                        </HBox>
+                        <HBox>
+                            <Text text="Max Stock Level:" class="sapUiTinyMarginEnd" />
+                            <Text text="{maxStockLevel}" />
+                        </HBox>
+                        <HBox>
+                            <Text text="Reorder Point:" class="sapUiTinyMarginEnd" />
+                            <Text text="{reorderPoint}" />
+                        </HBox>
+                        <HBox>
+                            <Text text="Lead Time (Days):" class="sapUiTinyMarginEnd" />
+                            <Text text="{leadTimeDays}" />
+                        </HBox>
+                        <HBox>
+                            <Text text="Supplier:" class="sapUiTinyMarginEnd" />
+                            <Text text="{supplier}" />
+                        </HBox>
+                        <HBox>
+                            <Text text="Manufacturer:" class="sapUiTinyMarginEnd" />
+                            <Text text="{manufacturer}" />
+                        </HBox>
+                    </VBox>
+                </content>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

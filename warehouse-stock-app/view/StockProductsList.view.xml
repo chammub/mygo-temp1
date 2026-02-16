@@ -1,0 +1,13 @@
+<mvc:View xmlns:html="http://www.w3.org/1999/xhtml" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m">
+    <App id="app">
+        <pages>
+            <Page title="Stock Products">
+                <content>
+                    <List id="stockProductsList" headerText="Warehouse Stock Products" items="{/WarehousePhysicalStockProducts}">
+                        <StandardListItem title="{warehouseID} - {productID}" description="{storageBin} - {batch}" icon="sap-icon://inventory" />
+                    </List>
+                </content>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

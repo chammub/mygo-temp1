@@ -90,7 +90,7 @@
     }
   },
   "sapux": [
-    "app/warehouse_stock"
+    "warehouse-stock-app"
   ],
   "engines": {
     "node": ">=18.0.0"

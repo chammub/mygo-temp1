@@ -1,0 +1,13 @@
+<mvc:View xmlns:html="http://www.w3.org/1999/xhtml" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m">
+    <App id="app">
+        <pages>
+            <Page title="Products">
+                <content>
+                    <List id="productsList" headerText="Product List" items="{/ProductMaster}">
+                        <StandardListItem title="{productName}" description="{productCategory}" icon="sap-icon://product" />
+                    </List>
+                </content>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

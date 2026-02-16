@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+    <edmx:DataServices>
+        <Schema Namespace="warehouse.stock.lookup" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+            <EntityType Name="WarehousePhysicalStockProducts">
+                <Key>
+                    <PropertyRef Name="warehouseID"/>
+                    <PropertyRef Name="productID"/>
+                    <PropertyRef Name="storageBin"/>
+                    <PropertyRef Name="batch"/>
+                </Key>
+                <Property Name="warehouseID" Type="Edm.String" MaxLength="20"/>
+                <Property Name="productID" Type="Edm.String" MaxLength="50"/>
+                <Property Name="storageBin" Type="Edm.String" MaxLength="30"/>
+                <Property Name="batch" Type="Edm.String" MaxLength="50"/>
+                <Property Name="quantityUnrestricted" Type="Edm.Decimal" Scale="3" Precision="15"/>
+                <Property Name="quantityQualityInspection" Type="Edm.Decimal" Scale="3" Precision="15"/>
+                <Property Name="quantityBlocked" Type="Edm.Decimal" Scale="3" Precision="15"/>
+                <Property Name="quantityReserved" Type="Edm.Decimal" Scale="3" Precision="15"/>
+                <Property Name="quantityInTransfer" Type="Edm.Decimal" Scale="3" Precision="15"/>
+                <Property Name="lastMovementDate" Type="Edm.DateTimeOffset"/>
+                <Property Name="lastMovementType" Type="Edm.String" MaxLength="10"/>
+                <Property Name="expirationDate" Type="Edm.Date"/>
+                <Property Name="manufacturingDate" Type="Edm.Date"/>
+                <Property Name="storageCondition" Type="Edm.String" MaxLength="100"/>
+                <Property Name="stockStatus" Type="Edm.String" MaxLength="20"/>
+                <Property Name="lastCountDate" Type="Edm.Date"/>
+                <Property Name="countDifference" Type="Edm.Decimal" Scale="3" Precision="15"/>
+                <Property Name="externalSystemID" Type="Edm.String" MaxLength="50"/>
+                <Property Name="lastSyncDate" Type="Edm.DateTimeOffset"/>
+            </EntityType>
+            <EntityType Name="WarehouseMaster">
+                <Key>
+                    <PropertyRef Name="warehouseID"/>
+                </Key>
+                <Property Name="warehouseID" Type="Edm.String" MaxLength="20"/>
+                <Property Name="warehouseName" Type="Edm.String" MaxLength="100"/>
+                <Property Name="warehouseLocation" Type="Edm.String" MaxLength="200"/>
+                <Property Name="warehouseType" Type="Edm.String" MaxLength="50"/>
+                <Property Name="isActive" Type="Edm.Boolean"/>
+                <Property Name="capacity" Type="Edm.Decimal" Scale="2" Precision="15"/>
+                <Property Name="currentUtilization" Type="Edm.Decimal" Scale="2" Precision="15"/>
+                <Property Name="manager" Type="Edm.String" MaxLength="100"/>
+                <Property Name="contactEmail" Type="Edm.String" MaxLength="100"/>
+                <Property Name="contactPhone" Type="Edm.String" MaxLength="30"/>
+                <Property Name="timeZone" Type="Edm.String" MaxLength="50"/>
+                <Property Name="operatingHours" Type="Edm.String" MaxLength="100"/>
+                <Property Name="description" Type="Edm.String" MaxLength="500"/>
+            </EntityType>
+            <EntityType Name="ProductMaster">
+                <Key>
+                    <PropertyRef Name="productID"/>
+                </Key>
+                <Property Name="productID" Type="Edm.String" MaxLength="50"/>
+                <Property Name="productName" Type="Edm.String" MaxLength="200"/>
+                <Property Name="productDescription" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="productCategory" Type="Edm.String" MaxLength="100"/>
+                <Property Name="productType" Type="Edm.String" MaxLength="50"/>
+                <Property Name="unitOfMeasure" Type="Edm.String" MaxLength="10"/>
+                <Property Name="weight" Type="Edm.Decimal" Scale="3" Precision="10"/>
+                <Property Name="volume" Type="Edm.Decimal" Scale="3" Precision="10"/>
+                <Property Name="price" Type="Edm.Decimal" Scale="2" Precision="15"/>
+                <Property Name="currency" Type="Edm.String" MaxLength="3"/>
+                <Property Name="isActive" Type="Edm.Boolean"/>
+                <Property Name="minStockLevel" Type="Edm.Decimal" Scale="3" Precision="15"/>
+                <Property Name="maxStockLevel" Type="Edm.Decimal" Scale="3" Precision="15"/>
+                <Property Name="reorderPoint" Type="Edm.Decimal" Scale="3" Precision="15"/>
+                <Property Name="leadTimeDays" Type="Edm.Int32"/>
+                <Property Name="supplier" Type="Edm.String" MaxLength="200"/>
+                <Property Name="manufacturer" Type="Edm.String" MaxLength="200"/>
+                <Property Name="productGroup" Type="Edm.String" MaxLength="50"/>
+                <Property Name="storageRequirements" Type="Edm.String" MaxLength="500"/>
+            </EntityType>
+            <EntityContainer Name="Container">
+                <EntitySet Name="WarehousePhysicalStockProducts" EntityType="warehouse.stock.lookup.WarehousePhysicalStockProducts"/>
+                <EntitySet Name="WarehouseMaster" EntityType="warehouse.stock.lookup.WarehouseMaster"/>
+                <EntitySet Name="ProductMaster" EntityType="warehouse.stock.lookup.ProductMaster"/>
+            </EntityContainer>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>
